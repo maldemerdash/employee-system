@@ -1,0 +1,399 @@
+/* =========================================================
+   RESET + GLOBAL
+========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Almarai', sans-serif;
+    min-height: 100vh;
+
+    /* هوية بصرية داكنة مع الأزرق */
+    background: linear-gradient(
+        135deg,
+        #303131 0%,
+        #2297c5 28%,
+        #303131 60%,
+        #303131 100%
+    );
+    background-attachment: fixed;
+}
+
+/* =========================================================
+   WRAPPER
+========================================================= */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+.login-card {
+    width: 100%;
+    max-width: 880px;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: row-reverse; /* النموذج يسار ⬅ | الصورة يمين ➡ */
+    overflow: hidden;
+    border: 0;
+}
+
+/* =========================================================
+   RIGHT SIDE — VISUAL
+========================================================= */
+.login-visual {
+    flex: 0 0 43%;
+    background: linear-gradient(80deg, #303131, #2297c5);
+    color: #f1f5f9;
+    padding: 45px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.visual-logo img {
+    max-width: 120px;
+    max-height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    margin-bottom: 5px;
+}
+
+.visual-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 10px 0 6px;
+}
+
+.visual-tagline {
+    font-size: 14px;
+    color: #e0e7ff;
+    margin-top: 10px;
+    line-height: 1.8;
+}
+
+.visual-privacy {
+    font-size: 11px;
+    color: #d4d4d8;
+    margin-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 10px;
+}
+
+.visual-privacy .privacy-link {
+    color: #facc15;
+    text-decoration: underline;
+}
+
+/* =========================================================
+   LEFT SIDE — FORM
+========================================================= */
+.login-form-area {
+    flex: 0 0 57%;
+    padding: 45px 50px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* عنوان تسجيل الدخول */
+.login-header {
+    margin-bottom: 12px;
+}
+
+.login-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.login-subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 4px;
+    margin-bottom: 18px;
+}
+
+/* =========================================================
+   FORM FIELDS
+========================================================= */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    border: 1px solid #cbd5e1;
+    outline: none;
+    background-color: #ffffff;
+    transition: 0.2s ease;
+}
+
+.form-field input:focus {
+    border-color: #2297c5;
+    box-shadow: 0 0 0 3px rgba(34, 151, 197, 0.25);
+}
+
+/* =========================================================
+   REMEMBER ME + FORGOT PASSWORD
+========================================================= */
+.form-field-inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -6px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.checkbox-label input {
+    width: 15px;
+    height: 15px;
+    accent-color: #2297c5;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    color: #2297c5;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+
+/* =========================================================
+   LOGIN BUTTON
+========================================================= */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Almarai', sans-serif; /* ← نفس خط الواجهة */
+    color: #ffffff;
+    background: linear-gradient(135deg, #2297c5, #303131);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* =========================================================
+   CREATE ACCOUNT LINK
+========================================================= */
+.login-extra {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.login-extra button {
+    background: none;
+    border: none;
+    color: #2297c5;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 13px;
+}
+
+/* =========================================================
+   ERROR / SUCCESS MESSAGES
+========================================================= */
+.login-error {
+    color: #b91c1c;
+    font-size: 13px;
+    margin-top: -4px;
+}
+
+.login-success {
+    color: #09a5cc;
+    font-size: 13px;
+    margin-top: -4px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 768px) {
+    .login-card {
+        flex-direction: column;
+        max-width: 100%;
+    }
+
+    .login-visual {
+        padding: 30px 20px;
+        flex: none;
+    }
+
+    .login-form-area {
+        padding: 25px 18px 20px;
+        flex: none;
+    }
+}
+
+/* مودل تسجيل مستخدم جديد */
+.signup-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.signup-modal {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+}
+
+.signup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.signup-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.signup-close {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #475569;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.signup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.signup-message {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.signup-message.error {
+    color: #b91c1c;
+}
+
+.signup-message.success {
+    color: #0b7285;
+}
+/* زر إلغاء باللون الأحمر (متوافق مع الهوية) */
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: 'Almarai', sans-serif;
+
+
+    border: none;
+    border-radius: 999px;
+
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+
+    background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+    color: #ffffff;
+
+    cursor: pointer;
+    width: 100%;
+    justify-content: center;
+
+    transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+.btn-danger:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(180, 25, 25, 0.35);
+}
+
+.btn-danger:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+/* إجبار كل النصوص في صفحة تسجيل الدخول على استخدام خط المراعي */
+.login-wrapper,
+.login-wrapper * {
+    font-family: 'Almarai', sans-serif !important;
+}
+.login-title {
+    text-align: center; /* ← العنوان في الوسط */
+    width: 100%;
+}
+
+.login-subtitle {
+    text-align: center; /* ← اختيارية إذا أردتها في الوسط أيضًا */
+}
+.btn-primary i {
+    font-size: 16px;
+    display: inline-block;
+    margin-left: 6px;
+}

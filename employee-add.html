@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إضافة موظف جديد - نظام إدارة الموظفين</title>
+
+    <!-- خط المراعي -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات فيكتورية (Font Awesome) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          referrerpolicy="no-referrer">
+
+    <!-- الستايل العام للنظام -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+
+    <!-- الستايل الخاص بصفحة إضافة الموظف -->
+    <link rel="stylesheet" href="assets/css/employee-add.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+        <!-- العناوين في اليمين -->
+        <div class="topbar-right">
+            <h1 class="system-title">نظام إدارة الموظفين</h1>
+            <span class="system-subtitle">إضافة موظف جديد</span>
+        </div>
+
+        <!-- المستخدم + الحرف + أيقونة الخروج في اليسار -->
+        <div class="topbar-left">
+            <div class="user-info">
+                <span class="user-name">محمد</span>
+                <span class="user-role">مدير النظام</span>
+            </div>
+
+            <div class="user-avatar">
+                <span>م</span>
+            </div>
+
+            <a href="login.html" class="top-logout" title="تسجيل الخروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- المنطقة الأساسية (سايدبار + محتوى) -->
+    <div class="main">
+
+        <!-- القائمة الجانبية الرئيسية للنظام -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="sidebar-brand">القائمة الرئيسية</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <!-- الصفحة الرئيسية -->
+                <a href="home.html" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+                    <span class="menu-text">الصفحة الرئيسية</span>
+                </a>
+
+                <!-- الموظفون (مفعّل هنا) -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent active">
+                        <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
+                        <span class="menu-text">الموظفون</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="employee-add.html" class="submenu-item active-sub">إضافة موظف جديد</a>
+                        <a href="employees.html" class="submenu-item">قائمة الموظفين</a>
+                        <a href="#" class="submenu-item">إجازات الموظفين</a>
+                        <a href="#" class="submenu-item">عهدة الموظفين</a>
+                    </div>
+                </div>
+
+                <!-- الحضور والانصراف -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-regular fa-clock"></i></span>
+                    <span class="menu-text">الحضور والانصراف</span>
+                </a>
+
+                <!-- الرواتب -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent">
+                        <span class="menu-icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+                        <span class="menu-text">الرواتب</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item">مسير الرواتب</a>
+                        <a href="#" class="submenu-item">تحديث رواتب الموظفين</a>
+                        <a href="#" class="submenu-item">اعتماد الرواتب</a>
+                        <a href="#" class="submenu-item">سجل الرواتب</a>
+                    </div>
+                </div>
+
+                <!-- التقارير -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-chart-column"></i></span>
+                    <span class="menu-text">التقارير</span>
+                </a>
+
+                <!-- لوحة التحكم -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-sliders"></i></span>
+                    <span class="menu-text">لوحة التحكم</span>
+                </a>
+
+                <!-- الإعدادات -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
+                    <span class="menu-text">الإعدادات</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- منطقة المحتوى -->
+        <main class="content">
+
+            <!-- رأس الصفحة -->
+            <section class="page-header">
+                <div class="page-title-wrap">
+                    <h2 class="page-title">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>إضافة موظف جديد</span>
+                    </h2>
+                    <p class="page-hint">
+                        يرجى تعبئة بيانات الموظف بدقة، الحقول التي تحتوي على (<span class="req">*</span>) إلزامية.
+                    </p>
+                </div>
+            </section>
+
+            <!-- تخطيط صفحة الموظف: يمين صورة + قائمة أقسام عمودية، يسار محتوى الأقسام -->
+            <div class="employee-page-layout">
+
+                <!-- لوحة يمين: صورة + رقم الموظف + مدة الخدمة + قائمة أقسام -->
+                <aside class="employee-side-panel">
+                    <!-- صورة الموظف + رقم + مدة -->
+                    <div class="employee-photo-block">
+                        <div class="photo-preview-circle" id="photoPreview">
+                            <span>صورة الموظف</span>
+                        </div>
+                        <label class="photo-upload-label" for="employeePhoto">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>تحميل صورة</span>
+                        </label>
+                        <input type="file" id="employeePhoto" name="employeePhoto" accept="image/*" hidden>
+
+                        <div class="employee-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">رقم الموظف</span>
+                                <span class="meta-value" id="employeeNumber">—</span>
+                                <small class="hint-text">
+                                    آخر رقمين من الهوية - آخر رقمين من الجوال - تسلسل يبدأ من 001
+                                </small>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">مدة الخدمة</span>
+                                <span class="meta-value" id="serviceDuration">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- قائمة الأقسام العمودية -->
+                    <nav class="employee-sections-nav">
+                        <button type="button"
+                                class="employee-nav-btn active"
+                                data-target="employee-section">
+                            بيانات الموظف
+                        </button>
+                        <button type="button"
+                                class="employee-nav-btn"
+                                data-target="id-passport-section">
+                            بيانات الهوية والجواز
+                        </button>
+                        <button type="button"
+                                class="employee-nav-btn"
+                                data-target="job-section">
+                            البيانات الوظيفية
+                        </button>
+                        <button type="button"
+                                class="employee-nav-btn"
+                                data-target="salary-section">
+                            تفاصيل الراتب
+                        </button>
+                        <button type="button"
+                                class="employee-nav-btn"
+                                data-target="commissions-section">
+                            العمولات
+                        </button>
+                        <button type="button"
+                                class="employee-nav-btn"
+                                data-target="bank-section">
+                            البيانات البنكية
+                        </button>
+                        <button type="button"
+                                class="employee-nav-btn"
+                                data-target="contact-section">
+                            بيانات الاتصال
+                        </button>
+                        <button type="button"
+                                class="employee-nav-btn"
+                                data-target="notes-section">
+                            ملاحظات الموظف
+                        </button>
+                        <button type="button"
+                                class="employee-nav-btn"
+                                data-target="documents-section">
+                            الوثائق
+                        </button>
+                        <button type="button"
+                                class="employee-nav-btn"
+                                data-target="auth-section">
+                            التوثيق
+                        </button>
+                    </nav>
+                </aside>
+
+                <!-- الفاصل العمودي -->
+                <div class="employee-layout-divider"></div>
+
+                <!-- لوحة يسار: محتوى الأقسام -->
+                <section class="employee-main-panel">
+                    <form id="employeeForm" class="employee-form" action="#" method="post">
+
+                        <!-- القسم 1: بيانات الموظف -->
+                        <section class="card-section active" data-section-id="employee-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-id-card-clip"></i>
+                                    <span>بيانات الموظف</span>
+                                </h3>
+                            </div>
+                            <div class="card-body">
+
+                                <!-- أسماء الموظف في سطر واحد (4 أعمدة) -->
+                                <div class="form-grid four-cols">
+                                    <div class="form-field">
+                                        <label for="firstName">الاسم الأول <span class="req">*</span></label>
+                                        <input type="text" id="firstName" name="firstName" required>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="fatherName">اسم الأب</label>
+                                        <input type="text" id="fatherName" name="fatherName">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="grandName">اسم الجد</label>
+                                        <input type="text" id="grandName" name="grandName">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="familyName">اسم العائلة <span class="req">*</span></label>
+                                        <input type="text" id="familyName" name="familyName" required>
+                                    </div>
+                                </div>
+
+                                <!-- الجنسية + النوع + تاريخ الميلاد + العمر -->
+                                <div class="form-grid four-cols">
+
+                                    <!-- الجنسية -->
+                                    <div class="form-field">
+                                        <label>الجنسية <span class="req">*</span></label>
+                                        <div class="radio-row">
+                                            <label class="radio-label">
+                                                <input type="radio" name="nationalityType" value="سعودي" checked>
+                                                <span>سعودي</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="nationalityType" value="غير سعودي">
+                                                <span>غير سعودي</span>
+                                            </label>
+                                        </div>
+                                        <select id="nonSaudiNationality" class="non-saudi-select" hidden>
+                                            <option value="">اختر الجنسية</option>
+                                            <option value="مصري">مصري</option>
+                                            <option value="سوداني">سوداني</option>
+                                            <option value="يمني">يمني</option>
+                                            <option value="أردني">أردني</option>
+                                            <option value="سوري">سوري</option>
+                                            <option value="لبناني">لبناني</option>
+                                            <option value="فلسطيني">فلسطيني</option>
+                                            <option value="هندي">هندي</option>
+                                            <option value="باكستاني">باكستاني</option>
+                                            <option value="بنغالي">بنغالي</option>
+                                            <option value="فلبيني">فلبيني</option>
+                                            <option value="أخرى">أخرى</option>
+                                        </select>
+                                        <input type="hidden" id="nationality" name="nationality" value="سعودي">
+                                    </div>
+
+                                    <!-- النوع -->
+                                    <div class="form-field">
+                                        <label>النوع <span class="req">*</span></label>
+                                        <div class="radio-row">
+                                            <label class="radio-label">
+                                                <input type="radio" name="gender" value="ذكر" checked>
+                                                <span>ذكر</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="gender" value="أنثى">
+                                                <span>أنثى</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- تاريخ الميلاد -->
+                                    <div class="form-field">
+                                        <label for="birthDate">تاريخ الميلاد <span class="req">*</span></label>
+                                        <input type="date" id="birthDate" name="birthDate" required>
+                                    </div>
+
+                                    <!-- العمر -->
+                                    <div class="form-field">
+                                        <label for="ageDisplay">العمر</label>
+                                        <input type="text" id="ageDisplay" name="ageDisplay" readonly>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- القسم 2: بيانات الهوية والجواز -->
+                        <section class="card-section" data-section-id="id-passport-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-id-card"></i>
+                                    <span>بيانات الهوية والجواز</span>
+                                </h3>
+                            </div>
+                            <div class="card-body">
+
+                                <!-- سطر: رقم الهوية - انتهاء الهوية (ميلادي) - انتهاء الإقامة (هجري) - تصحيح التقويم - مرفق الهوية -->
+                                <div class="form-grid five-cols id-grid">
+                                    <div class="form-field">
+                                        <label for="nationalId">رقم الهوية / الإقامة <span class="req">*</span></label>
+                                        <input type="text" id="nationalId" name="nationalId" required>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="idExpiryGregorian">تاريخ انتهاء الهوية (ميلادي)</label>
+                                        <input type="date" id="idExpiryGregorian" name="idExpiryGregorian">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="iqamaExpiryHijri">تاريخ انتهاء الإقامة (هجري)</label>
+                                        <input type="text" id="iqamaExpiryHijri" name="iqamaExpiryHijri"
+                                               placeholder="مثال: 14-06-1447">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="hijriAdjustSelect">تصحيح التقويم الهجري</label>
+                                        <select id="hijriAdjustSelect" name="hijriAdjustSelect">
+                                            <option value="0">بدون تصحيح</option>
+                                            <option value="1">+ يوم</option>
+                                            <option value="2">+ يومين</option>
+                                            <option value="-1">- يوم</option>
+                                            <option value="-2">- يومين</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="idIqamaAttachment">مرفق الهوية / الإقامة</label>
+                                        <input type="file" id="idIqamaAttachment" name="idIqamaAttachment"
+                                               accept="image/*,application/pdf">
+                                    </div>
+                                </div>
+
+                                <!-- سطر: المدة المتبقية / حالة الإقامة -->
+                                <div class="form-grid one-col">
+                                    <div class="form-field">
+                                        <label for="iqamaStatus">المدة المتبقية لانتهاء الإقامة</label>
+                                        <input type="text" id="iqamaStatus" name="iqamaStatus"
+                                               class="status-input"
+                                               readonly>
+                                    </div>
+                                </div>
+
+                                <!-- عنوان فرعي: بيانات جواز السفر -->
+                                <h4 class="subsection-title">بيانات جواز السفر</h4>
+
+                                <div class="passport-header-row">
+                                    <small class="hint-text">
+                                        يمكن إضافة أكثر من جواز لنفس الموظف.
+                                    </small>
+                                    <button type="button" id="addPassportBtn" class="btn-small">
+                                        <i class="fa-solid fa-plus"></i>
+                                        <span>إضافة جواز جديد</span>
+                                    </button>
+                                </div>
+
+                                <div id="passportsContainer" class="passports-container">
+                                    <!-- كروت الجوازات تُضاف ديناميكياً -->
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- القسم 3: البيانات الوظيفية -->
+                        <section class="card-section" data-section-id="job-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                    <span>البيانات الوظيفية</span>
+                                </h3>
+                            </div>
+                            <div class="card-body">
+
+                                <!-- السطر الأول: الإدارة - المدير المباشر - المسمى الوظيفي - نوع العقد -->
+                                <div class="form-grid four-cols">
+                                    <div class="form-field">
+                                        <label for="department">الإدارة</label>
+                                        <input type="text" id="department" name="department"
+                                               placeholder="مثال: الموارد البشرية">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="directManager">المدير المباشر</label>
+                                        <input type="text" id="directManager" name="directManager"
+                                               placeholder="اسم المدير المباشر">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="jobTitle">المسمى الوظيفي</label>
+                                        <input type="text" id="jobTitle" name="jobTitle"
+                                               placeholder="مثال: موظف شؤون موظفين">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="contractType">نوع العقد</label>
+                                        <select id="contractType" name="contractType">
+                                            <option value="غير محدد المدة">غير محدد المدة</option>
+                                            <option value="محدد المدة">محدد المدة</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- السطر الثاني: بداية العقد - مدة العقد بالأشهر - إجمالي المدة - تاريخ انتهاء العقد -->
+                                <div class="form-grid four-cols">
+                                    <div class="form-field">
+                                        <label for="contractStartDate">تاريخ بداية العقد</label>
+                                        <input type="date" id="contractStartDate" name="contractStartDate">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="contractDurationMonths">مدة العقد (بالأشهر)</label>
+                                        <input type="number" id="contractDurationMonths" name="contractDurationMonths"
+                                               min="1" step="1" disabled>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="contractTotalDuration">إجمالي مدة العقد (سنوات / أشهر)</label>
+                                        <input type="text" id="contractTotalDuration" name="contractTotalDuration"
+                                               readonly>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="contractEndDate">تاريخ انتهاء العقد</label>
+                                        <input type="date" id="contractEndDate" name="contractEndDate" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- السطر الثالث: تجديد العقد + تاريخ انتهاء العقد الجديد -->
+                                <div class="form-grid two-cols">
+                                    <div class="form-field">
+                                        <label for="contractRenewalOption">تجديد العقد</label>
+                                        <select id="contractRenewalOption" name="contractRenewalOption" disabled>
+                                            <option value="عدم التجديد">عدم التجديد</option>
+                                            <option value="تجديد لمدة مماثلة">تجديد لمدة مماثلة</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="contractNewEndDate">تاريخ انتهاء العقد الجديد</label>
+                                        <input type="date" id="contractNewEndDate" name="contractNewEndDate" readonly>
+                                    </div>
+                                </div>
+
+                                <p class="hint-text">
+                                    يتم احتساب مدة الخدمة تلقائياً من تاريخ بداية العقد وعرضها في لوحة الموظف يمين الشاشة.
+                                </p>
+                            </div>
+                        </section>
+
+                        <!-- القسم 4: تفاصيل الراتب -->
+                        <section class="card-section" data-section-id="salary-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-money-bill"></i>
+                                    <span>تفاصيل الراتب</span>
+                                </h3>
+                            </div>
+                            <div class="card-body">
+
+                                <!-- الراتب الأساسي + البدلات -->
+                                <div class="form-grid four-cols">
+                                    <div class="form-field">
+                                        <label for="basicSalary">الراتب الأساسي</label>
+                                        <input type="number" id="basicSalary" name="basicSalary"
+                                               min="0" step="0.01">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="housingAllowance">بدل السكن</label>
+                                        <input type="number" id="housingAllowance" name="housingAllowance"
+                                               min="0" step="0.01">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="transportAllowance">بدل المواصلات</label>
+                                        <input type="number" id="transportAllowance" name="transportAllowance"
+                                               min="0" step="0.01">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="otherAllowances">بدلات أخرى</label>
+                                        <input type="number" id="otherAllowances" name="otherAllowances"
+                                               min="0" step="0.01">
+                                    </div>
+                                </div>
+
+                                <!-- خصم التأمينات -->
+                                <div class="form-grid two-cols">
+                                    <div class="form-field">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="applyInsurance" name="applyInsurance">
+                                            <span>تطبيق خصم التأمينات (9.95٪ من إجمالي الراتب)</span>
+                                        </label>
+                                        <small class="hint-text">
+                                            عند التحديد يتم خصم نسبة 9.95٪ من إجمالي الراتب (قبل الخصم).
+                                        </small>
+                                    </div>
+
+                                    <div class="form-field" id="insuranceValueWrapper" style="display:none;">
+                                        <label for="insuranceValue">قيمة خصم التأمينات</label>
+                                        <input type="text" id="insuranceValue" name="insuranceValue" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- إجمالي الراتب + تفقيط -->
+                                <div class="form-grid two-cols">
+                                    <div class="form-field">
+                                        <label id="totalSalaryLabel" for="totalSalary">إجمالي الراتب</label>
+                                        <input type="text" id="totalSalary" name="totalSalary" readonly>
+                                        <small class="hint-text" id="totalSalaryNote">
+                                            الراتب الأساسي + بدل السكن + بدل المواصلات + بدلات أخرى
+                                        </small>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="totalSalaryText">تفقيط إجمالي الراتب</label>
+                                        <input type="text" id="totalSalaryText" name="totalSalaryText" readonly>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- القسم 5: العمولات -->
+                        <section class="card-section" data-section-id="commissions-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-coins"></i>
+                                    <span>العمولات</span>
+                                </h3>
+                                <button type="button" id="payCommissionBtn" class="btn-commission-icon"
+                                        title="صرف العمولة">
+                                    <i class="fa-solid fa-sack-dollar"></i>
+                                </button>
+                            </div>
+                            <div class="card-body">
+
+                                <div class="form-grid four-cols">
+                                    <div class="form-field">
+                                        <label for="commissionStartDate">تاريخ بداية استحقاق العمولة</label>
+                                        <input type="date" id="commissionStartDate" name="commissionStartDate">
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="commissionValue">قيمة العمولة (محسوبة)</label>
+                                        <input type="text" id="commissionValue" name="commissionValue" readonly>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="commissionValueText">تفقيط قيمة العمولة</label>
+                                        <input type="text" id="commissionValueText" name="commissionValueText" readonly>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="commissionPaidDate">تاريخ صرف العمولة</label>
+                                        <input type="text" id="commissionPaidDate" name="commissionPaidDate" readonly>
+                                    </div>
+                                </div>
+
+                                <small class="hint-text">
+                                    قيمة العمولة = إجمالي الراتب ÷ 360 × عدد الأيام بين تاريخ اليوم وتاريخ بداية الاستحقاق
+                                    بافتراض أن كل شهر = 30 يوم.
+                                </small>
+
+                                <!-- جدول سجل العمولات -->
+                                <h4 class="subsection-title">سجل العمولات</h4>
+                                <div class="commissions-table-wrapper">
+                                    <table class="commissions-table">
+                                        <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>تاريخ بداية الاستحقاق</th>
+                                            <th>قيمة العمولة</th>
+                                            <th>تفقيط العمولة</th>
+                                            <th>تاريخ الصرف</th>
+                                            <th>نوع التوثيق</th>
+                                            <th>طباعة</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="commissionsTableBody">
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- القسم 6: البيانات البنكية -->
+                        <section class="card-section" data-section-id="bank-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                    <span>البيانات البنكية</span>
+                                </h3>
+                                <button type="button" id="addBankAccountBtn" class="btn-small">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>إضافة حساب بنكي جديد</span>
+                                </button>
+                            </div>
+
+                            <div class="card-body">
+                                <p class="hint-text">
+                                    يمكنك إضافة أكثر من حساب بنكي لنفس الموظف. كل حساب يحتوي على:
+                                    اسم البنك، رقم الآيبان، مرفق شهادة الآيبان، موافقة الموظف على تحويل الراتب.
+                                </p>
+
+                                <div id="bankAccountsContainer" class="bank-accounts-container">
+                                    <!-- الصفوف تُضاف برمجياً -->
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- القسم 7: بيانات الاتصال -->
+                        <section class="card-section" data-section-id="contact-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <span>بيانات الاتصال</span>
+                                </h3>
+                            </div>
+                            <div class="card-body">
+
+                                <p class="hint-text">
+                                    يرجى إدخال بيانات الاتصال بدقة. رقم الجوال الأساسي سيُستخدم في توليد رقم الموظف
+                                    (آخر رقمين من الجوال مع آخر رقمين من الهوية).
+                                </p>
+
+                                <div class="form-grid two-cols">
+                                    <!-- رقم الجوال الأساسي -->
+                                    <div class="form-field">
+                                        <label for="mobileNumber">رقم الجوال الأساسي <span class="req">*</span></label>
+                                        <input
+                                                type="tel"
+                                                id="mobileNumber"
+                                                name="mobileNumber"
+                                                class="phone-input"
+                                                placeholder="05XXXXXXXX"
+                                                inputmode="numeric"
+                                                pattern="[0-9]{9,15}"
+                                                required
+                                        >
+                                        <small class="hint-text">
+                                            يُفضل إدخال الرقم بصيغة سعودية (مثال: 05XXXXXXXX).
+                                        </small>
+                                    </div>
+
+                                    <!-- رقم جوال للطوارئ -->
+                                    <div class="form-field">
+                                        <label for="emergencyMobile">رقم جوال للطوارئ</label>
+                                        <input
+                                                type="tel"
+                                                id="emergencyMobile"
+                                                name="emergencyMobile"
+                                                class="phone-input"
+                                                placeholder="رقم قريب أو شخص للطوارئ"
+                                                inputmode="numeric"
+                                                pattern="[0-9]{9,15}"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="form-grid two-cols">
+                                    <!-- البريد الإلكتروني -->
+                                    <div class="form-field">
+                                        <label for="email">البريد الإلكتروني</label>
+                                        <input
+                                                type="email"
+                                                id="email"
+                                                name="email"
+                                                class="email-input"
+                                                placeholder="example@domain.com"
+                                        >
+                                    </div>
+
+                                    <!-- رقم جوال في البلد الأم -->
+                                    <div class="form-field">
+                                        <label for="homeCountryMobile">رقم جوال في البلد الأم</label>
+                                        <input
+                                                type="tel"
+                                                id="homeCountryMobile"
+                                                name="homeCountryMobile"
+                                                class="phone-input"
+                                                placeholder="+XXX XXXXXXXX"
+                                                inputmode="numeric"
+                                        >
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- القسم 8: ملاحظات الموظف -->
+                        <section class="card-section" data-section-id="notes-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-note-sticky"></i>
+                                    <span>ملاحظات الموظف</span>
+                                </h3>
+                            </div>
+
+                            <div class="card-body">
+                                <!-- يمكن تعبئة هذا الحقل من النظام باسم المستخدم الذي سجّل الدخول -->
+                                <input type="hidden" id="currentUserName" value="مستخدم النظام">
+
+                                <p class="hint-text">
+                                    قم بكتابة الملاحظة ثم اضغط على زر <strong>إضافة ملاحظة</strong>.
+                                    سيتم تسجيل رقم تسلسلي، وتاريخ ووقت الإضافة، واسم المستخدم الذي قام بتسجيل الملاحظة.
+                                </p>
+
+                                <!-- إدخال الملاحظة -->
+                                <div class="form-grid one-col">
+                                    <div class="form-field">
+                                        <label for="employeeNote">محتوى الملاحظة</label>
+                                        <textarea
+                                                id="employeeNote"
+                                                name="employeeNote"
+                                                rows="3"
+                                                placeholder="اكتب هنا ملاحظة عن الموظف..."
+                                        ></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions" style="margin-top: 4px; margin-bottom: 8px;">
+                                    <button type="button" id="addNoteBtn" class="btn-primary-main">
+                                        <span>إضافة ملاحظة</span>
+                                    </button>
+                                </div>
+
+                                <!-- جدول الملاحظات -->
+                                <div class="notes-table-wrapper">
+                                    <table class="notes-table">
+                                        <thead>
+                                        <tr>
+                                            <th>تسلسل</th>
+                                            <th>الملاحظة</th>
+                                            <th>التاريخ والوقت</th>
+                                            <th>تم التسجيل بواسطة</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="notesTableBody">
+                                        <!-- الملاحظات المضافة تظهر هنا -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- القسم 9: الوثائق -->
+                        <section class="card-section" data-section-id="documents-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-file-lines"></i>
+                                    <span>الوثائق</span>
+                                </h3>
+                                <button type="button" id="addDocumentBtn" class="btn-small">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>إضافة وثيقة جديدة</span>
+                                </button>
+                            </div>
+
+                            <div class="card-body">
+                                <p class="hint-text">
+                                    يمكن إضافة أكثر من وثيقة للموظف. كل وثيقة تحتوي على:
+                                    رقم الوثيقة، تاريخ بداية الوثيقة، تاريخ نهاية الوثيقة، ومرفق للوثيقة.
+                                </p>
+
+                                <div id="documentsContainer" class="documents-container">
+                                    <!-- صفوف الوثائق تُضاف برمجياً من الجافاسكربت -->
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- القسم 10: التوثيق -->
+                        <section class="card-section" data-section-id="auth-section">
+                            <div class="card-header">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span>التوثيق</span>
+                                </h3>
+                            </div>
+
+                            <div class="card-body">
+                                <p class="hint-text">
+                                    في هذا القسم يتم حفظ توقيع الموظف وبصمته، مع إقرار باستخدامهما في النماذج الرسمية عند الحاجة.
+                                </p>
+
+                                <!-- توقيع الموظف + بصمة الموظف -->
+                                <div class="form-grid two-cols">
+                                    <div class="form-field">
+                                        <label for="employeeSignatureFile">توقيع الموظف</label>
+                                        <input
+                                                type="file"
+                                                id="employeeSignatureFile"
+                                                name="employeeSignatureFile"
+                                                accept="image/*,application/pdf"
+                                        >
+                                        <small class="hint-text">
+                                            يمكن إرفاق صورة للتوقيع أو ملف PDF يحتوي على توقيع الموظف.
+                                        </small>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="employeeFingerprintFile">بصمة الموظف</label>
+                                        <input
+                                                type="file"
+                                                id="employeeFingerprintFile"
+                                                name="employeeFingerprintFile"
+                                                accept="image/*,application/pdf"
+                                        >
+                                        <small class="hint-text">
+                                            يمكن إرفاق صورة للبصمة أو نموذج يحتوي على بصمة الموظف.
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- إقرار استخدام التوقيع والبصمة -->
+                                <div class="biometric-consent-block">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="biometricConsentCheckbox">
+                                        <span>إقرار استخدام توقيع وبصمة الموظف في النماذج الرسمية</span>
+                                    </label>
+                                    <p class="hint-text">
+                                        عند تفعيل هذا الإقرار، يتم عرض نموذج إقرار يقوم الموظف بالموافقة فيه
+                                        على استخدام توقيعه وبصمته في بعض النماذج التي تتطلب ذلك، مع إمكانية إرفاق نسخة من الإقرار.
+                                    </p>
+
+                                    <!-- معلومات حالة الإقرار بعد الإصدار -->
+                                    <div id="biometricConsentInfoRow" class="biometric-consent-info" hidden>
+                                        <input type="hidden" id="biometricConsentDateTime" name="biometricConsentDateTime">
+
+                                        <span class="biometric-consent-status-label">حالة الإقرار:</span>
+                                        <span id="biometricConsentStatus" class="biometric-consent-status-value"></span>
+
+                                        <span class="biometric-consent-status-label">تاريخ ووقت الإقرار:</span>
+                                        <span id="biometricConsentDate" class="biometric-consent-status-value"></span>
+
+                                        <span class="biometric-consent-status-label">مرفق الإقرار:</span>
+                                        <span id="biometricConsentFileStatus" class="biometric-consent-status-value"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- كرت الأزرار (يظهر دائماً في أسفل النموذج) -->
+                        <section class="card-section card-actions">
+                            <div class="card-body form-actions">
+                                <!-- زر حفظ بيانات الموظف (محلياً لقائمة الموظفين) -->
+                                <button type="button" id="saveEmployeeBtn" class="btn-primary-main">
+                                    <i class="fa-solid fa-floppy-disk"></i>
+                                    <span>حفظ بيانات الموظف</span>
+                                </button>
+
+                                <!-- زر الإرسال العام (مستقبلاً للباك إند) -->
+                                <button type="submit" class="btn-secondary-main">
+                                    حفظ (إرسال للنظام)
+                                </button>
+
+                                <button type="reset" class="btn-secondary-main">
+                                    إلغاء
+                                </button>
+                            </div>
+                        </section>
+
+                    </form>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- مودال صرف العمولة -->
+<div id="commissionModalOverlay" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>مخالصة استلام عمولة</h3>
+            <button type="button" id="closeCommissionModal" class="modal-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-field">
+                <label>طريقة التوثيق</label>
+                <div class="radio-row">
+                    <label class="radio-label">
+                        <input type="radio" name="commissionProofType" value="توقيع الموظف" checked>
+                        <span>توقيع الموظف</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="commissionProofType" value="بصمة الموظف">
+                        <span>بصمة الموظف</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="commissionProofType" value="توقيع + بصمة">
+                        <span>الاثنين معاً</span>
+                    </label>
+                </div>
+                <small class="hint-text">
+                    سيتم مستقبلاً سحب بيانات التوقيع والبصمة من قسم التوثيق بشكل تلقائي.
+                </small>
+            </div>
+
+            <div class="modal-summary">
+                <h4>ملخص بيانات العمولة الحالية</h4>
+                <ul>
+                    <li><span>اسم الموظف:</span> <span id="modalEmployeeName">—</span></li>
+                    <li><span>رقم الموظف:</span> <span id="modalEmployeeNumber">—</span></li>
+                    <li><span>رقم الهوية:</span> <span id="modalNationalId">—</span></li>
+                    <li><span>الجنسية:</span> <span id="modalNationality">—</span></li>
+                    <li><span>الإدارة:</span> <span id="modalDepartment">—</span></li>
+                    <li><span>المسمى الوظيفي:</span> <span id="modalJobTitle">—</span></li>
+                    <li><span>نوع العقد:</span> <span id="modalContractType">—</span></li>
+                    <li><span>تاريخ بداية العقد:</span> <span id="modalContractStart">—</span></li>
+                    <li><span>تاريخ نهاية العقد:</span> <span id="modalContractEnd">—</span></li>
+                    <li><span>مدة الخدمة:</span> <span id="modalServiceDuration">—</span></li>
+                    <li><span>تفاصيل الراتب:</span> <span id="modalSalaryDetails">—</span></li>
+                    <li><span>إجمالي الراتب الحالي:</span> <span id="modalTotalSalary">—</span></li>
+                    <li><span>تفقيط إجمالي الراتب:</span> <span id="modalTotalSalaryText">—</span></li>
+                    <li><span>تاريخ بداية استحقاق العمولة:</span> <span id="modalCommissionStart">—</span></li>
+                    <li><span>قيمة العمولة:</span> <span id="modalCommissionValue">—</span></li>
+                    <li><span>تفقيط العمولة:</span> <span id="modalCommissionText">—</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="printCommissionBtn" class="btn-secondary-main">
+                <i class="fa-solid fa-print"></i>
+                <span>طباعة</span>
+            </button>
+            <button type="button" id="confirmCommissionBtn" class="btn-primary-main">
+                إصدار المخالصة
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- مودال إقرار استخدام التوقيع والبصمة -->
+<div id="biometricConsentModalOverlay" class="modal-overlay" style="display: none;">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>إقرار استخدام توقيع وبصمة الموظف</h3>
+            <button type="button" id="closeBiometricConsentModal" class="modal-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <p class="hint-text">
+                يقر الموظف بأنه يوافق على حفظ واستخدام توقيعه وبصمته
+                لأغراض توثيق العمليات والنماذج الرسمية داخل نظام إدارة الموظفين،
+                مع الالتزام بعدم استخدامها إلا في الحدود النظامية والموثقة.
+            </p>
+
+            <div class="form-field">
+                <label for="biometricConsentFile">مرفق الإقرار (اختياري)</label>
+                <input
+                        type="file"
+                        id="biometricConsentFile"
+                        name="biometricConsentFile"
+                        accept="image/*,application/pdf"
+                >
+                <small class="hint-text">
+                    يمكن إرفاق نسخة موقعة من الإقرار (اختياري).
+                </small>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="cancelBiometricConsent" class="btn-secondary-main">
+                إلغاء
+            </button>
+            <button type="button" id="confirmBiometricConsent" class="btn-primary-main">
+                إصدار الإقرار
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- سكربت صفحة إضافة الموظف -->
+<script src="assets/js/employee-add.js"></script>
+</body>
+</html>

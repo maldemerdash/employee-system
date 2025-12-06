@@ -1,0 +1,934 @@
+/* إعداد عام */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Almarai", sans-serif;
+}
+
+body {
+    direction: rtl;
+    background-color: #f3f5f7;
+    color: #1f2933;
+}
+
+/* الحاوية العامة */
+.layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* الشريط العلوي */
+.topbar {
+    height: 70px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* العناوين في اليمين */
+.topbar-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.system-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0b7285;
+}
+
+.system-subtitle {
+    font-size: 12px;
+    color: #6c7a89;
+    margin-top: 2px;
+}
+
+/* المستخدم + الحرف + أيقونة الخروج في اليسار */
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-info {
+    text-align: right;
+}
+
+.user-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.user-role {
+    display: block;
+    font-size: 11px;
+    color: #6c7a89;
+}
+
+/* دائرة الحرف الأول */
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0ea5e9, #243e46);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* زر الخروج – أيقونة فقط */
+.top-logout {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid #fee2e2;
+    background-color: #ffffff;
+    color: #b91c1c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    font-size: 14px;
+}
+
+.top-logout:hover {
+    background-color: #fecaca;
+    color: #7f1d1d;
+    transform: translateY(-1px);
+}
+
+/* زر الهامبرغر (شكلي) داخل السايدبار */
+.sidebar-toggle-btn {
+    width: 28px;
+    height: 22px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar-toggle-btn .bar {
+    height: 3px;
+    border-radius: 999px;
+    background-color: #e5e7eb;
+}
+
+/* المنطقة الأساسية (سايدبار + محتوى) */
+.main {
+    flex: 1;
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    width: 240px;
+    background: #0f172a;
+    color: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-logo {
+    padding: 16px 14px 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+.sidebar-brand {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sidebar-menu {
+    padding: 12px 8px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* عناصر القائمة الرئيسية */
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #e5e7eb;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.08s ease, color 0.15s ease;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background-color: rgba(148, 163, 184, 0.25);
+    transform: translateX(-2px);
+}
+
+.menu-item.active {
+    background: linear-gradient(135deg, #0ea5e9, #22c55e);
+    color: #ffffff;
+}
+
+.menu-icon {
+    width: 18px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+}
+
+.menu-text {
+    flex: 1;
+}
+
+.menu-arrow {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+/* مجموعات القوائم الفرعية */
+.menu-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* القائمة الفرعية تطلع للداخل (باتجاه المحتوى) */
+.submenu {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    margin-right: 8px;
+    background: #111827;
+    border-radius: 10px;
+    padding: 8px 14px;
+    min-width: 190px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.6);
+    display: none;
+    z-index: 100;
+}
+
+.submenu-item {
+    display: block;
+    font-size: 12px;
+    padding: 6px 0;
+    color: #cbd5f5;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.submenu-item:hover {
+    color: #ffffff;
+}
+
+/* إظهار القائمة الفرعية عند الوقوف */
+.menu-group.has-children:hover .submenu {
+    display: block;
+}
+
+/* محتوى الصفحة */
+.content {
+    flex: 1;
+    padding: 22px 26px;
+    background-color: #f3f5f7;
+    overflow-y: auto;
+}
+
+/* صف الإحصائيات (يستخدم في الصفحة الرئيسية) */
+.cards-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #025164;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0b7285;
+    margin-bottom: 4px;
+}
+
+.stat-note {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* قسمين متجاورين (يستخدم في الصفحة الرئيسية) */
+.grid-two {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+/* البانلز */
+.panel {
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+}
+
+.panel-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.panel-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.panel-body {
+    padding: 14px 18px 18px;
+    font-size: 13px;
+}
+
+/* قائمة الأنشطة */
+.activity-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.activity-title {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.activity-meta {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* قائمة الملاحظات */
+.notes-list {
+    list-style: disc;
+    padding-right: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #4d634b;
+}
+
+/* استجابة الشاشات المتوسطة */
+@media (max-width: 992px) {
+    .cards-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-two {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .content {
+        padding: 18px 16px;
+    }
+}
+
+/* ============================= */
+/*        صفحة إضافة موظف       */
+/* ============================= */
+
+.page-header {
+    margin-bottom: 18px;
+}
+
+.page-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-title i {
+    font-size: 18px;
+    color: #0b7285;
+}
+
+.page-hint {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.page-hint .req {
+    color: #b91c1c;
+}
+
+/* كرت النموذج */
+.form-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    padding: 18px 20px 20px;
+}
+
+/* نموذج الموظف */
+.employee-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.form-field label {
+    color: #374151;
+}
+
+.form-field .req {
+    color: #b91c1c;
+    margin-right: 3px;
+}
+
+/* الحقول */
+.form-field input,
+.form-field select,
+.form-field textarea {
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1px solid #d1d5db;
+    font-size: 13px;
+    outline: none;
+    background-color: #f9fafb;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+    background-color: #ffffff;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+/* حقل بعرض كامل */
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+/* أزرار النموذج */
+.form-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0ea5e9, #22c55e);
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(16, 185, 129, 0.45);
+}
+
+.btn-secondary {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background-color: #d1d5db;
+    transform: translateY(-1px);
+}
+
+/* استجابة نموذج الموظف للشاشات الأصغر */
+@media (max-width: 1100px) {
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .content {
+        padding: 16px 12px;
+    }
+}
+/* =========================================================
+   كروت الإحصائيات الجديدة (الموظفين / الوثائق)
+========================================================= */
+
+.stat-card--primary {
+    border-inline-start: 6px solid #2297c5;
+}
+
+.stat-card--near-exp {
+    border-inline-start: 6px solid #facc15;
+    background-color: #ffffff;
+}
+
+.stat-card--expired {
+    border-inline-start: 6px solid #ef4444;
+    background-color: #ffffff;
+}
+
+.clickable-card {
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.clickable-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
+}
+
+/* =========================================================
+   مودل الوثائق
+========================================================= */
+.docs-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 43, 48, 0.664);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+}
+
+.docs-modal-box {
+    background-color: #ffffff;
+    border-radius: 16px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.6);
+}
+
+.docs-modal-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.docs-modal-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.docs-modal-close {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #6b7280;
+    font-size: 18px;
+}
+
+.docs-modal-close:hover {
+    color: #111827;
+}
+
+.docs-modal-body {
+    padding: 14px 18px 16px;
+    overflow-y: auto;
+}
+
+.docs-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.doc-item {
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    background-color: #f9fafb;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.doc-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.doc-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.doc-meta {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.doc-actions {
+    margin-top: 6px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.doc-open-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    background-color: #2297c5;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.doc-open-btn:hover {
+    background-color: #1b82a6;
+}
+
+.docs-empty {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* =========================================================
+   قائمة سريعة للموظفين
+========================================================= */
+
+.employees-shortcut-section {
+    margin-top: 22px;
+}
+
+.employees-shortcut-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.employee-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background-color: #f9fafb;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: background-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.employee-chip:hover {
+    background-color: #eef2ff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.employee-chip-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.employee-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background-color: #111827;
+    color: #e5e7eb;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.employee-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.employee-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.employee-job {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.employee-open-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    background-color: #2297c5;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.employee-open-btn:hover {
+    background-color: #1b82a6;
+}
+
+.employees-empty {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   شريط التنبيهات العلوي
+========================================================= */
+
+.alert-ribbon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #d67937, #c77a7a);
+    color: #fefce8;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    border: 20px #b91c1c;
+}
+
+.alert-ribbon-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background-color: rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alert-ribbon-title {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.alert-ribbon-body {
+    font-size: 12px;
+    opacity: 0.95;
+}
+
+.alert-ribbon-close {
+    margin-right: auto;
+    border: none;
+    background: none;
+    color: #fef2f2;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* =========================================================
+   قائمة الإشعارات داخل البانل
+========================================================= */
+
+.notifications-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    font-size: 13px;
+}
+
+.notification-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background-color: #e5f3ff;
+    color: #0b7285;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.notification-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.notification-title {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.notification-meta {
+    font-size: 11px;
+    color: #6b7280;
+}
+/* ============================= */
+/*   فلتر الهويات حسب الانتهاء   */
+/* ============================= */
+
+.docs-filter-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.docs-filter-btn {
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background-color: #f9fafb;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.docs-filter-btn--active {
+    background-color: #0b7285;
+    border-color: #0b7285;
+    color: #ffffff;
+}
+
+.docs-short-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.docs-short-item {
+    padding: 6px 8px;
+    border-radius: 10px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.docs-short-item-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: baseline;
+}
+
+.docs-short-emp {
+    font-weight: 600;
+    color: #111827;
+}
+
+.docs-short-days {
+    font-weight: 600;
+}
+
+.docs-short-days--warn {
+    color: #92400e;
+}
+
+.docs-short-days--danger {
+    color: #b91c1c;
+}
+
+.docs-short-meta {
+    color: #6b7280;
+    margin-top: 2px;
+}

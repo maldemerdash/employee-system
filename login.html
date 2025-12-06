@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول - نظام إدارة الموظفين</title>
+
+    <!-- جعل الصفحة متجاوبة مع الجوال -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- خط المراعي -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات فيكتورية (Font Awesome) -->
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1B0ZL0QmBCQ0GZlg0rU25Gf2b7xvFeoDyAJ6Dig0KkPxD6GHcD1LkzY2x8YI+7yZ3w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+/>
+
+
+    <!-- الستايل الخاص بصفحة تسجيل الدخول -->
+    <link rel="stylesheet" href="assets/css/login.css">
+</head>
+
+<body>
+
+<main class="login-wrapper" aria-labelledby="loginPageTitle">
+    <section class="login-card" role="form">
+
+        <!-- ✅ أولاً: الجزء الأيسر - نموذج تسجيل الدخول -->
+        <section class="login-form-area">
+            <header class="login-header">
+                <h2 class="login-title">
+                    تسجيل الدخول
+                </h2>
+                <p class="login-subtitle">
+                    أدخل بياناتك للوصول إلى لوحة التحكم والعمليات الداخلية.
+                </p>
+            </header>
+
+            <form id="loginForm" class="login-form" autocomplete="on">
+                <div class="form-field">
+                    <label for="loginUsername">اسم المستخدم</label>
+                    <input
+                        type="text"
+                        id="loginUsername"
+                        name="loginUsername"
+                        placeholder="ادخل اسم المستخدم"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="loginPassword"
+                        placeholder="ادخل كلمة المرور"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <!-- تذكرني + نسيت كلمة المرور -->
+                <div class="form-field-inline">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>تذكرني</span>
+                    </label>
+
+                    <button type="button" id="forgotPasswordBtn" class="link-button">
+                        نسيت كلمة المرور؟
+                    </button>
+                </div>
+
+                <div
+                    id="loginError"
+                    class="login-error"
+                    style="display:none;"
+                    aria-live="polite"
+                    role="alert"
+                ></div>
+
+                <div
+                    id="loginSuccess"
+                    class="login-success"
+                    style="display:none;"
+                    aria-live="polite"
+                    role="status"
+                ></div>
+
+                <div class="login-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>تسجيل الدخول</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="login-extra">
+                لا يوجد لديك حساب مستخدم؟
+                <!-- نفس الزر لكن يفتح مودل signup الجديد -->
+                <button type="button" id="openAddUserModalBtn">
+                    إنشاء حساب جديد
+                </button>
+            </div>
+        </section>
+
+        <!-- ✅ ثانيًا: الجزء الأيمن - الشعار + النص التعريفي + الخصوصية -->
+        <aside class="login-visual">
+            <div>
+                <div class="visual-logo">
+                    <!-- غيّر مسار الصورة حسب شعارك -->
+                    <img src="assets/img/logo.png" alt="شعار نظام إدارة الموظفين">
+                </div>
+
+                <h1 class="visual-title" id="loginPageTitle">
+                    نظام إدارة الموظفين
+                </h1>
+                <p class="visual-tagline">
+                    منصة داخلية لإدارة بيانات الموظفين، الإدارات، الأقسام، الحضور
+                    والرواتب بأسلوب بسيط وفعّال.
+                </p>
+            </div>
+
+            <p class="visual-privacy">
+                بدخولك للنظام فأنت توافق على
+                <a href="#" class="privacy-link">سياسة الخصوصية</a>
+                وشروط الاستخدام.
+            </p>
+        </aside>
+
+    </section>
+</main>
+
+
+<!-- ============================
+     مودل تسجيل مستخدم جديد (بدون إيميل)
+============================ -->
+<div class="signup-modal-overlay" id="signupModal">
+    <div class="signup-modal">
+        
+        <div class="signup-header">
+            <h2>إنشاء حساب مستخدم</h2>
+            <button class="signup-close" id="signupCloseBtn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="signupForm" class="signup-form">
+
+            <div class="form-field">
+                <label>اسم المستخدم <span class="req">*</span></label>
+                <input type="text" id="signupUsername" required>
+            </div>
+
+            <!-- 🔻 تم حذف حقل البريد الإلكتروني كما طلبت -->
+
+            <div class="form-field">
+                <label>كلمة المرور <span class="req">*</span></label>
+                <input type="password" id="signupPassword" required>
+            </div>
+
+            <div class="form-field">
+                <label>تأكيد كلمة المرور <span class="req">*</span></label>
+                <input type="password" id="signupPasswordConfirm" required>
+            </div>
+
+            <div class="signup-actions">
+                <button type="button" class="btn-danger" id="signupCancelBtn">إلغاء</button>
+
+                <button type="submit" class="btn-primary">إنشاء الحساب</button>
+            </div>
+
+            <div class="signup-message" id="signupMessage"></div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- ملف الجافاسكربت الخاص بصفحة تسجيل الدخول -->
+<script src="assets/js/login.js"></script>
+
+</body>
+</html>

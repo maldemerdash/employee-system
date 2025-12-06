@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ملف الموظف - نظام إدارة الموظفين</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/employee-profile.css">
+</head>
+<body>
+
+<div class="layout">
+    <header class="topbar">
+        <div class="topbar-right">
+            <h1 class="system-title">نظام إدارة الموظفين</h1>
+            <span class="system-subtitle">ملف الموظف</span>
+        </div>
+        <div class="topbar-left">
+            <div class="user-info">
+                <span class="user-name">محمد</span>
+                <span class="user-role">مدير النظام</span>
+            </div>
+            <div class="user-avatar"><span>م</span></div>
+            <button type="button" class="top-logout" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="sidebar-brand">القائمة الرئيسية</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="home.html" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+                    <span class="menu-text">الصفحة الرئيسية</span>
+                </a>
+                <a href="employees.html" class="menu-item active">
+                    <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
+                    <span class="menu-text">قائمة الموظفين</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content">
+
+            <section class="employee-profile-header">
+                <div class="employee-profile-main">
+                    <div class="employee-profile-avatar" id="emp-avatar">م</div>
+                    <div class="employee-profile-info">
+                        <div class="employee-profile-name" id="emp-name">اسم الموظف</div>
+                        <div class="employee-profile-job" id="emp-job">المسمى الوظيفي - القسم - الإدارة</div>
+                        <div class="employee-profile-meta">
+                            <span id="emp-number">رقم الموظف: -</span>
+                            <span id="emp-status">الحالة: -</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="employee-profile-actions">
+                    <a href="employees.html" class="employee-back-btn">
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                        <span>العودة لقائمة الموظفين</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="employee-profile-grid">
+                <div class="panel">
+                    <div class="panel-header"><h2>البيانات الأساسية</h2></div>
+                    <div class="panel-body employee-fields" id="emp-basic"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header"><h2>معلومات الوظيفة</h2></div>
+                    <div class="panel-body employee-fields" id="emp-job-info"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header"><h2>بيانات الاتصال</h2></div>
+                    <div class="panel-body employee-fields" id="emp-contact"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header"><h2>ملاحظات</h2></div>
+                    <div class="panel-body employee-fields" id="emp-notes"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/employee-profile.js"></script>
+
+</body>
+</html>

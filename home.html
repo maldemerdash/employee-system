@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الصفحة الرئيسية - نظام إدارة الموظفين</title>
+
+    <!-- خط المراعي -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات (Font Awesome) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          referrerpolicy="no-referrer">
+
+    <!-- ستايل الصفحة الرئيسية -->
+    <link rel="stylesheet" href="assets/css/home.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+
+        <div class="topbar-right">
+            <h1 class="system-title">نظام إدارة الموظفين</h1>
+            <span class="system-subtitle">الصفحة الرئيسية</span>
+        </div>
+
+        <div class="topbar-left">
+            <div class="user-info">
+                <!-- auth.js سيغيّر هذه القيم حسب المستخدم الحالي -->
+                <span class="user-name">محمد</span>
+                <span class="user-role">مدير النظام</span>
+            </div>
+
+            <div class="user-avatar"><span>م</span></div>
+
+            <button type="button" class="top-logout" id="logoutBtn" title="تسجيل الخروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+
+    </header>
+
+    <!-- المنطقة الأساسية (سايدبار + محتوى) -->
+    <div class="main">
+
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="sidebar-brand">القائمة الرئيسية</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <!-- الصفحة الرئيسية -->
+                <a href="home.html" class="menu-item active">
+                    <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+                    <span class="menu-text">الصفحة الرئيسية</span>
+                </a>
+
+                <!-- الموظفون -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent">
+                        <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
+                        <span class="menu-text">الموظفون</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="employee-add.html" class="submenu-item">إضافة موظف جديد</a>
+                        <a href="employees.html" class="submenu-item">قائمة الموظفين</a>
+                        <a href="#" class="submenu-item">إجازات الموظفين</a>
+                        <a href="#" class="submenu-item">عهدة الموظفين</a>
+                    </div>
+                </div>
+
+                <!-- الحضور والانصراف -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-regular fa-clock"></i></span>
+                    <span class="menu-text">الحضور والانصراف</span>
+                </a>
+
+                <!-- الرواتب -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent">
+                        <span class="menu-icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+                        <span class="menu-text">الرواتب</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item">مسير الرواتب</a>
+                        <a href="#" class="submenu-item">تحديث رواتب الموظفين</a>
+                        <a href="#" class="submenu-item">اعتماد الرواتب</a>
+                        <a href="#" class="submenu-item">سجل الرواتب</a>
+                    </div>
+                </div>
+
+                <!-- التقارير -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-chart-column"></i></span>
+                    <span class="menu-text">التقارير</span>
+                </a>
+
+                <!-- لوحة التحكم -->
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-sliders"></i></span>
+                    <span class="menu-text">لوحة التحكم</span>
+                </a>
+
+                <!-- الإعدادات -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
+                    <span class="menu-text">الإعدادات</span>
+                </a>
+
+            </nav>
+        </aside>
+
+        <!-- منطقة المحتوى -->
+        <main class="content">
+
+            <!-- 🔔 شريط التنبيهات العلوي -->
+            <section class="alert-ribbon" id="alert-ribbon">
+                <div class="alert-ribbon-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <div class="alert-ribbon-text">
+                    <div class="alert-ribbon-title">تنبيه مهم</div>
+                    <div class="alert-ribbon-body" id="alert-ribbon-body">
+                        يوجد وثائق منتهية بحاجة لمعالجة، وموظفون لم تُستكمل بياناتهم بعد.
+                    </div>
+                </div>
+                <button type="button" class="alert-ribbon-close" id="alert-ribbon-close" title="إخفاء التنبيه">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </section>
+
+            <!-- الكروت العلوية -->
+            <section class="cards-row">
+    <!-- كرت إجمالي الموظفين -->
+    <div class="stat-card stat-card--primary clickable-card" id="employees-card">
+        <div class="stat-label">إجمالي عدد الموظفين</div>
+        <div class="stat-number" id="total-employees-count">0</div>
+        <div class="stat-meta">جميع الموظفين المسجلين بالنظام</div>
+    </div>
+
+    <!-- كرت الوثائق القريبة من الانتهاء -->
+    <div class="stat-card stat-card--near-exp clickable-card" id="near-exp-card">
+        <div class="stat-label">وثائق تنتهي خلال 30 يوماً</div>
+        <div class="stat-number" id="near-exp-count">0</div>
+        <div class="stat-meta">هويات / إقامات تحتاج متابعة سريعة</div>
+    </div>
+
+    <!-- كرت الوثائق المنتهية -->
+    <div class="stat-card stat-card--expired clickable-card" id="expired-card">
+        <div class="stat-label">وثائق منتهية</div>
+        <div class="stat-number" id="expired-count">0</div>
+        <div class="stat-meta">هويات / إقامات بحاجة لتجديد فوري</div>
+    </div>
+</section>
+
+
+
+
+            <!-- عمودان (نخليهم كما هم مبدئياً) -->
+ <section class="grid-two">
+    <!-- لوحة الهويات حسب تاريخ الانتهاء -->
+    <div class="panel">
+        <div class="panel-header">
+            <h2>الهويات حسب تاريخ الانتهاء</h2>
+        </div>
+        <div class="panel-body">
+            <div class="docs-filter-row">
+                <button type="button" class="docs-filter-btn docs-filter-btn--active" data-range="90">
+                    خلال 90 يوماً
+                </button>
+                <button type="button" class="docs-filter-btn" data-range="60">
+                    خلال 60 يوماً
+                </button>
+                <button type="button" class="docs-filter-btn" data-range="30">
+                    خلال 30 يوماً
+                </button>
+                <button type="button" class="docs-filter-btn" data-range="expired">
+                    منتهية
+                </button>
+            </div>
+
+            <ul class="docs-short-list" id="docs-short-list">
+                <!-- يتم تعبئتها من home.js -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- كرت آخر العمليات كما في الفقرة السابقة -->
+    <div class="panel">
+        <div class="panel-header">
+            <h2>آخر عمليات النظام</h2>
+        </div>
+        <div class="panel-body">
+            <ul class="activity-list">
+                <li class="activity-item activity-add-employee">
+                    <span class="activity-title">إضافة موظف جديد</span>
+                    <span class="activity-meta">قبل 10 دقائق - بواسطة: مسئول الموارد البشرية</span>
+                </li>
+                <li class="activity-item">
+                    <span class="activity-title">تحديث بيانات قسم تقنية المعلومات</span>
+                    <span class="activity-meta">قبل ساعة - بواسطة: مدير الموارد البشرية</span>
+                </li>
+                <li class="activity-item">
+                    <span class="activity-title">اعتماد إجازة موظف</span>
+                    <span class="activity-meta">اليوم - بواسطة: مدير الإدارة</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+
+
+            <!-- قائمة سريعة للموظفين -->
+            <section class="employees-shortcut-section">
+                <div class="panel">
+                    <div class="panel-header"><h2>قائمة سريعة للموظفين</h2></div>
+                    <div class="panel-body">
+                        <div id="employees-shortcut-list" class="employees-shortcut-list">
+                            <!-- سيتم تعبئتها من home.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- مودل عرض تفاصيل الوثائق -->
+<div class="docs-modal-overlay" id="docs-modal" style="display:none;">
+    <div class="docs-modal-box">
+        <div class="docs-modal-header">
+            <h2 class="docs-modal-title" id="docs-modal-title">تفاصيل الوثائق</h2>
+            <button type="button" class="docs-modal-close" id="docs-modal-close" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="docs-modal-body">
+            <ul class="docs-list" id="docs-modal-list">
+                <!-- يتم تعبئتها ديناميكياً -->
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- التحقق من تسجيل الدخول وربط اسم المستخدم -->
+<script src="assets/js/auth.js"></script>
+
+<!-- سكربت الصفحة الرئيسية -->
+<script src="assets/js/home.js"></script>
+
+</body>
+</html>

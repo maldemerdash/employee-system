@@ -1,0 +1,261 @@
+/* رأس صفحة قائمة الموظفين */
+.employees-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    gap: 10px;
+}
+
+.employees-header-main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.employees-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.employees-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.employees-stats span {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #e5f3ff;
+    color: #0b7285;
+}
+
+/* فلاتر أعلى الجدول */
+.employees-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.employees-filters input,
+.employees-filters select {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 13px;
+    background-color: #ffffff;
+    min-width: 140px;
+}
+
+/* زر التصدير */
+.employees-export-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 999px;
+    border: 1px solid #0b7285;
+    background-color: #0b7285;
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.employees-export-btn:hover {
+    background-color: #095f6f;
+    border-color: #095f6f;
+    transform: translateY(-1px);
+}
+
+/* حاوية الجدول */
+.employees-table-wrapper {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+    padding: 12px;
+}
+
+/* الجدول */
+.employees-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.employees-table th,
+.employees-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: right;
+}
+
+/* رؤوس الأعمدة */
+.employees-table th {
+    background-color: #f3f4f6;
+    font-weight: 700;
+    color: #0b7285;
+    white-space: nowrap;
+}
+
+/* أعمدة قابلة للترتيب */
+.employees-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+.employees-table th.sortable:hover {
+    background-color: #e5f0ff;
+}
+
+.sort-indicator::before {
+    content: "";
+    display: inline-block;
+    margin-right: 4px;
+    border: 4px solid transparent;
+    border-bottom-color: #9ca3af;
+    transform: translateY(-2px);
+    opacity: 0.6;
+}
+
+th.sortable[data-sort-dir="asc"] .sort-indicator::before {
+    border-bottom-color: #0b7285;
+    transform: translateY(-1px) rotate(180deg);
+}
+
+th.sortable[data-sort-dir="desc"] .sort-indicator::before {
+    border-bottom-color: #0b7285;
+}
+
+/* هوفر على صفوف الجدول */
+.employees-table tr:hover td {
+    background-color: #f9fafb;
+}
+
+/* شارة حالة الموظف */
+.employee-status {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+}
+
+.employee-status--active {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.employee-status--inactive {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* الأزرار داخل الجدول */
+.employee-details-btn,
+.employee-edit-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.employee-details-btn {
+    background-color: #0b7285;
+    color: #ffffff;
+}
+
+.employee-details-btn:hover {
+    background-color: #095f6f;
+}
+
+.employee-edit-btn {
+    background-color: #e5f3ff;
+    color: #0b7285;
+}
+
+.employee-edit-btn:hover {
+    background-color: #d0e8ff;
+}
+
+/* رسالة لا توجد بيانات */
+.employees-empty {
+    font-size: 13px;
+    color: #6b7280;
+    padding: 10px;
+}
+
+/* استجابة للجوال */
+@media (max-width: 900px) {
+    .employees-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .employees-filters {
+        justify-content: flex-start;
+    }
+
+    .employees-table-wrapper {
+        padding: 8px;
+    }
+
+    .employees-table th,
+    .employees-table td {
+        font-size: 12px;
+        padding: 6px 4px;
+    }
+}
+/* ================================
+   القائمة الفرعية Hover Sidebar
+================================ */
+
+.menu-group.has-children {
+    position: relative;
+}
+
+.menu-group .submenu {
+    display: none;
+    flex-direction: column;
+    background-color: #111827;
+    padding: 6px 0;
+    border-radius: 8px;
+    margin-right: 4px;
+    overflow: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+/* إظهار القائمة عند الوقوف */
+.menu-group:hover .submenu {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* تصميم عناصر submenu */
+.submenu-item {
+    padding: 8px 14px;
+    color: #e5e7eb;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background-color 0.16s ease, padding-right 0.16s ease;
+}
+
+.submenu-item:hover {
+    background-color: #1e293b;
+    padding-right: 18px;
+}
+
+/* السهم يتحرك عند الوقوف */
+.menu-group:hover .menu-arrow i {
+    transform: rotate(-90deg);
+}

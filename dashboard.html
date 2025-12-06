@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة التحكم - نظام إدارة الموظفين</title>
+
+    <!-- جعل الصفحة متجاوبة مع الجوال -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- خط المراعي -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          referrerpolicy="no-referrer">
+
+    <!-- ملف الستايل العام -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+
+<div class="layout">
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+        <div class="topbar-right">
+            <h1 class="system-title">نظام إدارة الموظفين</h1>
+            <span class="system-subtitle">لوحة التحكم (Dashboard)</span>
+        </div>
+
+        <div class="topbar-left">
+            <div class="user-info">
+                <!-- سيتم استبدال هذه البيانات من auth.js حسب المستخدم الذي سجّل الدخول -->
+                <span class="user-name">محمد</span>
+                <span class="user-role">مدير النظام</span>
+            </div>
+
+            <div class="user-avatar">
+                <span>م</span>
+            </div>
+
+            <a href="login.html" class="top-logout" title="تسجيل الخروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- المنطقة الأساسية -->
+    <div class="main">
+
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar" aria-label="القائمة الرئيسية">
+            <div class="sidebar-logo">
+                <span class="sidebar-brand">القائمة الرئيسية</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <!-- الصفحة الرئيسية -->
+                <a href="home.html" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+                    <span class="menu-text">الصفحة الرئيسية</span>
+                </a>
+
+                <!-- الموظفون -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent">
+                        <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
+                        <span class="menu-text">الموظفون</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="employee-add.html" class="submenu-item">إضافة موظف جديد</a>
+                        <a href="employees.html" class="submenu-item">قائمة الموظفين</a>
+                        <a href="#" class="submenu-item">إجازات الموظفين</a>
+                        <a href="#" class="submenu-item">عهدة الموظفين</a>
+                    </div>
+                </div>
+
+                <!-- الحضور والانصراف -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-regular fa-clock"></i></span>
+                    <span class="menu-text">الحضور والانصراف</span>
+                </a>
+
+                <!-- الرواتب -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent">
+                        <span class="menu-icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+                        <span class="menu-text">الرواتب</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item">مسير الرواتب</a>
+                        <a href="#" class="submenu-item">تحديث رواتب الموظفين</a>
+                        <a href="#" class="submenu-item">اعتماد الرواتب</a>
+                        <a href="#" class="submenu-item">سجل الرواتب</a>
+                    </div>
+                </div>
+
+                <!-- التقارير -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-chart-column"></i></span>
+                    <span class="menu-text">التقارير</span>
+                </a>
+
+                <!-- لوحة التحكم (مفعّلة هنا) -->
+                <a href="dashboard.html" class="menu-item active" aria-current="page">
+                    <span class="menu-icon"><i class="fa-solid fa-sliders"></i></span>
+                    <span class="menu-text">لوحة التحكم</span>
+                </a>
+
+                <!-- الإعدادات -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
+                    <span class="menu-text">الإعدادات</span>
+                </a>
+
+            </nav>
+        </aside>
+
+        <!-- منطقة المحتوى -->
+        <main class="content" role="main">
+
+            <!-- عنوان الصفحة -->
+            <section class="page-header">
+                <div class="page-title-wrap">
+                    <h2 class="page-title">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>لوحة التحكم</span>
+                    </h2>
+                    <p class="page-hint">
+                        من هذه الشاشة يمكنك إدارة <strong>الإدارات</strong> و<strong>الأقسام</strong> و<strong>المسميات الوظيفية</strong> و<strong>المستفيدين</strong> وباقي عناصر التكوين.
+                    </p>
+                </div>
+            </section>
+
+            <!-- الصف الأول: الإدارات - الأقسام - المسميات الوظيفية -->
+            <section class="grid-three">
+
+                <!-- كرت الإدارات -->
+                <div class="panel">
+                    <div class="panel-header panel-header-flex">
+                        <h2>الإدارات</h2>
+                        <button type="button" id="add-dept-btn" class="btn-primary btn-small-pill">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>إضافة إدارة</span>
+                        </button>
+                    </div>
+                    <div class="panel-body">
+                        <div class="panel-scroll">
+                            <ul class="simple-list" id="departments-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كرت الأقسام -->
+                <div class="panel">
+                    <div class="panel-header panel-header-flex">
+                        <h2>الأقسام</h2>
+                        <button type="button" id="add-section-btn" class="btn-primary btn-small-pill">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>إضافة قسم</span>
+                        </button>
+                    </div>
+                    <div class="panel-body">
+                        <div class="panel-scroll">
+                            <ul class="simple-list" id="sections-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كرت المسميات الوظيفية -->
+                <div class="panel">
+                    <div class="panel-header panel-header-flex">
+                        <h2>المسميات الوظيفية</h2>
+                        <button type="button" id="add-job-btn" class="btn-primary btn-small-pill">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>إضافة مسمى وظيفي</span>
+                        </button>
+                    </div>
+                    <div class="panel-body">
+                        <div class="panel-scroll">
+                            <ul class="simple-list" id="jobs-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- الصف الثاني: المستفيدون - الصلاحيات - المنشآت -->
+            <section class="grid-three grid-three-bottom">
+
+                <!-- كرت المستفيدين (مستخدمو النظام) -->
+                <div class="panel">
+                    <div class="panel-header panel-header-flex">
+                        <h2>المستفيدون (مستخدمو النظام)</h2>
+                        <button type="button" id="add-user-btn" class="btn-primary btn-small-pill">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>إضافة مستخدم</span>
+                        </button>
+                    </div>
+                    <div class="panel-body">
+                        <div class="panel-scroll">
+                            <ul class="simple-list" id="users-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كرت الصلاحيات -->
+                <div class="panel">
+                    <div class="panel-header panel-header-flex">
+                        <h2>الصلاحيات</h2>
+                    </div>
+                    <div class="panel-body">
+                        <p class="page-hint">
+                            سيتم لاحقاً ضبط صلاحيات الوصول إلى الشاشات والعمليات المختلفة لكل مستخدم.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- كرت المنشآت -->
+                <div class="panel">
+                    <div class="panel-header panel-header-flex">
+                        <h2>المنشآت</h2>
+                    </div>
+                    <div class="panel-body">
+                        <p class="page-hint">
+                            سيتم لاحقاً تعريف بيانات المنشآت / الفروع الرئيسية التي يتبع لها الموظفون.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- مودال إضافة / تعديل إدارة -->
+<div class="dept-modal-overlay" id="dept-modal" style="display:none;">
+    <div class="dept-modal-box">
+        <div class="modal-title" id="dept-modal-title">إضافة إدارة جديدة</div>
+
+        <div class="modal-form">
+            <div class="form-field">
+                <label for="dept-name">اسم الإدارة</label>
+                <input type="text" id="dept-name">
+            </div>
+
+            <div class="form-field">
+                <label for="dept-type">نوع الإدارة</label>
+                <select id="dept-type">
+                    <option value="main">رئيسية</option>
+                    <option value="sub">فرعية</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="dept-manager">المدير المباشر</label>
+                <select id="dept-manager">
+                    <option value="">— اختيار المدير المباشر —</option>
+                </select>
+            </div>
+
+            <div class="form-field" id="sub-dept-extra" style="display:none;">
+                <label for="parent-dept">الإدارة الرئيسية</label>
+                <select id="parent-dept">
+                    <option value="">— اختيار الإدارة الرئيسية —</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="dept-cancel">إلغاء</button>
+            <button type="button" class="btn-primary" id="dept-save">حفظ</button>
+        </div>
+    </div>
+</div>
+
+<!-- مودال إضافة / تعديل قسم -->
+<div class="dept-modal-overlay" id="section-modal" style="display:none;">
+    <div class="dept-modal-box">
+        <div class="modal-title" id="section-modal-title">إضافة قسم جديد</div>
+
+        <div class="modal-form">
+            <div class="form-field">
+                <label for="section-name">اسم القسم</label>
+                <input type="text" id="section-name">
+            </div>
+
+            <div class="form-field">
+                <label for="section-dept">الإدارة التي يتبع لها</label>
+                <select id="section-dept">
+                    <option value="">— اختيار الإدارة —</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="section-manager">المدير المباشر للقسم</label>
+                <select id="section-manager">
+                    <option value="">— اختيار المدير —</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="section-cancel">إلغاء</button>
+            <button type="button" class="btn-primary" id="section-save">حفظ</button>
+        </div>
+    </div>
+</div>
+
+<!-- مودال إضافة / تعديل مسمى وظيفي -->
+<div class="dept-modal-overlay" id="job-modal" style="display:none;">
+    <div class="dept-modal-box">
+        <div class="modal-title" id="job-modal-title">إضافة مسمى وظيفي جديد</div>
+
+        <div class="modal-form">
+            <div class="form-field">
+                <label for="job-name">اسم المسمى الوظيفي</label>
+                <input type="text" id="job-name">
+            </div>
+
+            <div class="form-field">
+                <label for="job-section">القسم الذي يتبع له المسمى الوظيفي</label>
+                <select id="job-section">
+                    <option value="">— اختيار القسم —</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="job-cancel">إلغاء</button>
+            <button type="button" class="btn-primary" id="job-save">حفظ</button>
+        </div>
+    </div>
+</div>
+
+<!-- مودال إضافة / تعديل مستخدم (مستفيد) -->
+<!-- مودال إضافة / تعديل مستخدم (مستفيد) -->
+<div class="dept-modal-overlay" id="user-modal" style="display:none;">
+    <div class="dept-modal-box">
+        <div class="modal-title" id="user-modal-title">إضافة مستخدم جديد</div>
+
+        <div class="modal-form">
+
+            <!-- الموظف المرتبط بالمستخدم -->
+            <div class="form-field">
+                <label for="user-employee">الموظف المرتبط بالمستخدم</label>
+                <select id="user-employee">
+                    <option value="">— اختيار الموظف —</option>
+                </select>
+                <small class="page-hint">
+                    يتم ربط حساب الدخول بأحد الموظفين المسجلين في النظام (اختياري).
+                </small>
+            </div>
+
+            <!-- اسم المستخدم -->
+            <div class="form-field">
+                <label for="user-username">اسم المستخدم <span class="req">*</span></label>
+                <input
+                    type="text"
+                    id="user-username"
+                    placeholder="مثال: m.ahmed"
+                >
+            </div>
+
+            <!-- البريد الإلكتروني -->
+            <div class="form-field">
+                <label for="user-email">البريد الإلكتروني</label>
+                <input
+                    type="email"
+                    id="user-email"
+                    placeholder="مثال: user@company.com"
+                >
+            </div>
+
+            <!-- الدور / الصلاحية العامة -->
+            <div class="form-field">
+                <label for="user-role">الدور / الصلاحية</label>
+                <select id="user-role">
+                    <option value="">— اختيار الدور —</option>
+                    <option value="مسؤول نظام">مسؤول نظام</option>
+                    <option value="موظف موارد بشرية">موظف موارد بشرية</option>
+                    <option value="مدير إدارة">مدير إدارة</option>
+                    <option value="مستخدم عادي">مستخدم عادي</option>
+                </select>
+            </div>
+
+            <!-- كلمة المرور -->
+            <div class="form-field">
+                <label for="user-password">كلمة المرور <span class="req">*</span></label>
+                <input
+                    type="password"
+                    id="user-password"
+                    placeholder="••••••••"
+                >
+            </div>
+
+            <!-- تأكيد كلمة المرور -->
+            <div class="form-field">
+                <label for="user-password-confirm">تأكيد كلمة المرور <span class="req">*</span></label>
+                <input
+                    type="password"
+                    id="user-password-confirm"
+                    placeholder="إعادة إدخال كلمة المرور"
+                >
+            </div>
+
+            <!-- حالة الحساب -->
+            <div class="form-field">
+                <label>
+                    <input type="checkbox" id="user-is-active" checked>
+                    الحساب مفعل ويمكنه الدخول على النظام
+                </label>
+            </div>
+
+            <p class="page-hint">
+                سيتم استخدام <strong>اسم المستخدم</strong> و<strong>كلمة المرور</strong> لتسجيل الدخول من شاشة الدخول (Login).
+            </p>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="user-cancel">إلغاء</button>
+            <button type="button" class="btn-primary" id="user-save">حفظ</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- مودال عرض معلومات (إدارة / قسم / مسمى وظيفي / مستخدم) -->
+<div class="dept-modal-overlay" id="info-modal" style="display:none;">
+    <div class="dept-modal-box">
+        <div class="modal-title" id="info-modal-title">عرض</div>
+        <div class="modal-info-body" id="info-modal-body"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="info-close">إغلاق</button>
+        </div>
+    </div>
+</div>
+
+<!-- سكربت التحقق من تسجيل الدخول وربط اسم المستخدم -->
+<script src="assets/js/auth.js"></script>
+
+<!-- سكربت لوحة التحكم (النظام المتقدم المرتبط بالموظفين) -->
+<script src="assets/js/list.js"></script>
+
+</body>
+</html>

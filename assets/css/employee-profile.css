@@ -1,0 +1,96 @@
+.employee-profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.employee-profile-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.employee-profile-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0b7285, #2297c5);
+    color: #e5f5ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.employee-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.employee-profile-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.employee-profile-job {
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.employee-profile-meta {
+    font-size: 12px;
+    color: #6b7280;
+    display: flex;
+    gap: 10px;
+}
+
+.employee-profile-actions {
+    display: flex;
+    align-items: center;
+}
+
+.employee-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    font-size: 12px;
+    color: #111827;
+    text-decoration: none;
+}
+
+.employee-back-btn:hover {
+    background-color: #f3f4f6;
+}
+
+/* الشبكة */
+.employee-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.employee-fields {
+    font-size: 13px;
+}
+
+.employee-fields-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.employee-field-label {
+    color: #6b7280;
+}
+
+.employee-field-value {
+    font-weight: 600;
+    color: #0f172a;
+}

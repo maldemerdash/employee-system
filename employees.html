@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>قائمة الموظفين - نظام إدارة الموظفين</title>
+
+    <!-- خط المراعي -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          referrerpolicy="no-referrer">
+
+    <!-- ستايل عام (نفس الهوية البصرية لباقي الصفحات) -->
+    <link rel="stylesheet" href="assets/css/home.css">
+    <!-- ستايل خاص بقائمة الموظفين -->
+    <link rel="stylesheet" href="assets/css/employees.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+        <div class="topbar-right">
+            <h1 class="system-title">نظام إدارة الموظفين</h1>
+            <span class="system-subtitle">قائمة الموظفين</span>
+        </div>
+        <div class="topbar-left">
+            <div class="user-info">
+                <span class="user-name">محمد</span>
+                <span class="user-role">مدير النظام</span>
+            </div>
+            <div class="user-avatar"><span>م</span></div>
+            <button type="button" class="top-logout" id="logoutBtn" title="تسجيل الخروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- المنطقة الأساسية (سايدبار + محتوى) -->
+    <div class="main">
+
+        <!-- ✅ القائمة الجانبية على اليمين مثل home و dashboard -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="sidebar-brand">القائمة الرئيسية</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <!-- الصفحة الرئيسية -->
+                <a href="home.html" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+                    <span class="menu-text">الصفحة الرئيسية</span>
+                </a>
+
+                <!-- الموظفون -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent active">
+                        <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
+                        <span class="menu-text">الموظفون</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu" style="display:block;">
+                        <a href="employee-add.html" class="submenu-item">إضافة موظف جديد</a>
+                        <a href="employees.html" class="submenu-item active">قائمة الموظفين</a>
+                    </div>
+                </div>
+
+                <!-- الحضور والانصراف -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-regular fa-clock"></i></span>
+                    <span class="menu-text">الحضور والانصراف</span>
+                </a>
+
+                <!-- الرواتب -->
+                <div class="menu-group has-children">
+                    <div class="menu-item menu-parent">
+                        <span class="menu-icon"><i class="fa-solid fa-money-check-dollar"></i></span>
+                        <span class="menu-text">الرواتب</span>
+                        <span class="menu-arrow"><i class="fa-solid fa-angle-left"></i></span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item">مسير الرواتب</a>
+                        <a href="#" class="submenu-item">تحديث رواتب الموظفين</a>
+                        <a href="#" class="submenu-item">اعتماد الرواتب</a>
+                        <a href="#" class="submenu-item">سجل الرواتب</a>
+                    </div>
+                </div>
+
+                <!-- التقارير -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-chart-column"></i></span>
+                    <span class="menu-text">التقارير</span>
+                </a>
+
+                <!-- لوحة التحكم -->
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-sliders"></i></span>
+                    <span class="menu-text">لوحة التحكم</span>
+                </a>
+
+                <!-- الإعدادات -->
+                <a href="#" class="menu-item">
+                    <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
+                    <span class="menu-text">الإعدادات</span>
+                </a>
+
+            </nav>
+        </aside>
+
+        <!-- المحتوى -->
+        <main class="content">
+
+            <!-- رأس الصفحة + فلاتر -->
+            <section class="employees-header">
+                <div class="employees-header-main">
+                    <h2>قائمة الموظفين</h2>
+                    <div class="employees-stats">
+                        <span id="employees-total-label">إجمالي الموظفين: 0</span>
+                        <span id="employees-filtered-label">المعروض حالياً: 0</span>
+                    </div>
+                </div>
+
+                <div class="employees-filters">
+                    <input type="text"
+                           id="employeeSearch"
+                           placeholder="بحث باسم الموظف أو رقم الموظف...">
+
+                    <select id="employeeDeptFilter">
+                        <option value="">كل الإدارات</option>
+                    </select>
+
+                    <select id="employeeStatusFilter">
+                        <option value="">كل الحالات</option>
+                        <option value="active">الموظفون النشطون</option>
+                        <option value="inactive">الموظفون غير النشطين</option>
+                    </select>
+
+                    <button type="button" id="employeesExportBtn" class="employees-export-btn" title="تصدير القائمة">
+                        <i class="fa-solid fa-file-export"></i>
+                        <span>تصدير</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- جدول الموظفين -->
+            <section class="employees-table-wrapper">
+                <table class="employees-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort-key="empNo">
+                                رقم الموظف
+                                <span class="sort-indicator"></span>
+                            </th>
+                            <th class="sortable" data-sort-key="name">
+                                اسم الموظف
+                                <span class="sort-indicator"></span>
+                            </th>
+                            <th class="sortable" data-sort-key="dept">
+                                الإدارة
+                                <span class="sort-indicator"></span>
+                            </th>
+                            <th class="sortable" data-sort-key="section">
+                                القسم
+                                <span class="sort-indicator"></span>
+                            </th>
+                            <th class="sortable" data-sort-key="job">
+                                المسمى الوظيفي
+                                <span class="sort-indicator"></span>
+                            </th>
+                            <th class="sortable" data-sort-key="status">
+                                الحالة
+                                <span class="sort-indicator"></span>
+                            </th>
+                            <th>ملف الموظف</th>
+                            <th>تعديل البيانات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employees-table-body">
+                        <!-- تعبئة من employees.js -->
+                    </tbody>
+                </table>
+
+                <div id="employees-empty" class="employees-empty" style="display:none;">
+                    لا توجد بيانات موظفين مطابقة لخيارات البحث الحالية.
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/employees.js"></script>
+
+</body>
+</html>
